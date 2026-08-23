@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoRuta · Reciclaje ciudadano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">🌱</span>
+        <span class="brand-name">EcoRuta</span>
+      </div>
+      <nav id="nav-auth" class="nav-auth"></nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- Vista de autenticación -->
+    <section id="view-auth" class="view">
+      <div class="auth-wrap">
+        <div class="auth-side">
+          <p class="eyebrow">Trazabilidad de reciclaje</p>
+          <h1>Cada aporte cuenta,<br>y ahora queda registrado.</h1>
+          <p class="auth-side-text">
+            EcoRuta conecta a los vecinos con los puntos limpios de la ciudad
+            y lleva la cuenta de cuánto material reciclan entre todos.
+          </p>
+          <ul class="auth-side-list">
+            <li>Revisa los puntos limpios disponibles</li>
+            <li>Registra lo que llevaste a reciclar</li>
+            <li>Sigue tu impacto acumulado en kilos</li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="tab-btn active" data-tab="login" type="button">Iniciar sesión</button>
+            <button class="tab-btn" data-tab="register" type="button">Crear cuenta</button>
+          </div>
+
+          <form id="form-login" class="auth-form">
+            <label>
+              RUT
+              <input type="text" id="login-rut" placeholder="11.111.111-1" autocomplete="username" required>
+            </label>
+            <label>
+              Contraseña
+              <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
+            </label>
+            <button type="submit" class="btn-primary">Entrar</button>
+            <p class="form-error" id="login-error"></p>
+          </form>
+
+          <form id="form-register" class="auth-form hidden">
+            <label>
+              RUT
+              <input type="text" id="register-rut" placeholder="11.111.111-1" required>
+            </label>
+            <label>
+              Nombre completo
+              <input type="text" id="register-nombre" placeholder="María Pérez" required>
+            </label>
+            <label>
+              Contraseña
+              <input type="password" id="register-password" placeholder="Mínimo 4 caracteres" minlength="4" required>
+            </label>
+            <button type="submit" class="btn-primary">Crear cuenta</button>
+            <p class="form-error" id="register-error"></p>
+          </form>
+
+          <p class="demo-note">Cuenta de prueba ya cargada: <code>11.111.111-1</code> / <code>demo1234</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista principal -->
+    <section id="view-dashboard" class="view hidden">
+      <div class="dashboard-grid">
+
+        <div class="col-main">
+          <div class="section-head">
+            <h1>Puntos limpios</h1>
+            <p>Elige dónde reciclaste y registra tu aporte al costado.</p>
+          </div>
+          <div id="points-list" class="points-list"></div>
+        </div>
+
+        <aside class="col-side">
+          <div class="card">
+            <h2>Registrar un aporte</h2>
+            <form id="form-contribution">
+              <label>
+                Punto limpio
+                <select id="contribution-point" required></select>
+              </label>
+              <label>
+                Material
+                <input type="text" id="contribution-material" placeholder="Cartón, vidrio, latas..." required>
+              </label>
+              <label>
+                Kilos
+                <input type="number" id="contribution-kilos" step="0.1" min="0.1" placeholder="2.5" required>
+              </label>
+              <button type="submit" class="btn-primary">Registrar aporte</button>
+              <p class="form-success" id="contribution-success"></p>
+              <p class="form-error" id="contribution-error"></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="stat-head">
+              <h2>Tu historial</h2>
+              <span class="badge">Impacto personal</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-block">
+                <span class="stat-number" id="stat-total-kilos">0</span>
+                <span class="stat-label">kilos reciclados</span>
+              </div>
+              <div class="stat-block">
+                <span class="stat-number" id="stat-total-count">0</span>
+                <span class="stat-label">aportes</span>
+              </div>
+            </div>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>EcoRuta — proyecto de curso de JavaScript, hecho con Node, Express, Sequelize y bastante café ☕</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
