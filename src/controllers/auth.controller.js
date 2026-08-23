@@ -1,11 +1,35 @@
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const { User } = require('../models')
+const { esRutValido, formatearRut } = require('../utils/rut.js')
 
 const register = async (req, res) => {
   try {
     const { rut, nombreCompleto, password } = req.body
-    const nuevoUsuario = await User.create({ rut, nombreCompleto, password })
+
+    if (!rut || !nombreCompleto || !password) {
+      return res.status(400).json({
+        error: "Debes indicar rut, nombreCompleto y password."
+      })
+    }
+
+    if (!esRutValido(rut)) {
+      return res.status(400).json({
+        error: "El RUT ingresado no es válido. Revisa el formato y el dígito verificador."
+      })
+    }
+
+    if (String(password).length < 4) {
+      return res.status(400).json({
+        error: "La contraseña debe tener al menos 4 caracteres."
+      })
+    }
+
+    const nuevoUsuario = await User.create({
+      rut: formatearRut(rut),
+      nombreCompleto: String(nombreCompleto).trim(),
+      password
+    })
 
     return res.status(201).json({
       success: true,
@@ -16,6 +40,12 @@ const register = async (req, res) => {
       }
     });
   } catch (error) {
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(409).json({
+        error: "Ya existe una cuenta registrada con ese RUT."
+      })
+    }
+
     return res.status(400).json({
       error: error.message
     })
@@ -26,7 +56,13 @@ const login = async (req, res) => {
   try {
     const { rut, password } = req.body
 
-    const user = await User.findOne({ where: { rut } })
+    if (!rut || !password) {
+      return res.status(400).json({
+        error: "Debes indicar rut y password."
+      })
+    }
+
+    const user = await User.findOne({ where: { rut: formatearRut(rut) } })
     if (!user) throw new Error("Credenciales inválidas")
 
     const isValidPassword = await bcrypt.compare(password, user.password)

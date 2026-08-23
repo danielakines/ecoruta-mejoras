@@ -1,0 +1,57 @@
+### Variables globales (Ajusta el puerto si es distinto a 3000)
+@apiUrl = http://localhost:3000/api
+
+---
+
+### 1. REGISTRAR UN NUEVO CIUDADANO
+# Envía un RUT, Nombre y Contraseña. 
+# Verifica en tu base de datos que la contraseña se guarde encriptada (gracias a bcrypt).
+POST {{apiUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "rut": "12345678-9",
+    "nombreCompleto": "Juan Pérez",
+    "password": "mypassword123"
+}
+
+###
+
+### 2. INICIAR SESIÓN (LOGIN)
+# Esto te debe devolver un JWT en la respuesta.
+# ⚠️ COPIA EL TOKEN QUE TE DEVUELVA ESTA PETICIÓN.
+POST {{apiUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "rut": "12345678-9",
+    "password": "mypassword123"
+}
+
+###
+
+### 3. CREAR UN PUNTO LIMPIO (Opcional pero necesario la primera vez)
+# Necesitas que exista al menos un punto limpio para que el Aporte no falle por la validación de la llave foránea (puntoLimpioId).
+POST {{apiUrl}}/recycle-points
+Content-Type: application/json
+
+{
+    "nombre": "Punto Limpio Central",
+    "direccion": "Av. Principal 123",
+    "materialesAceptados": "Plástico, Cartón, Vidrio"
+}
+
+###
+
+### 4. REGISTRAR UN APORTE (Ruta Protegida)
+# ⚠️ Pega tu token de acceso reemplazando "PEGAR_TU_TOKEN_AQUI"
+# El userId lo sacará automáticamente tu authMiddleware gracias a ese token.
+POST {{apiUrl}}/contributions
+Content-Type: application/json
+Authorization: Bearer PEGAR_TU_TOKEN_AQUI (Paso 2)
+
+{
+    "puntoLimpioId": 1,
+    "tipoMaterial": "Plástico",
+    "pesoKilos": 5.5
+}
