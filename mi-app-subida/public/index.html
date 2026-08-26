@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Subir imagen — Foto Talento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5" style="max-width: 720px;">
+    <h1 class="mb-1">Subir imagen</h1>
+    <p class="text-muted mb-4">Formatos permitidos: jpg, jpeg, png y gif. Tamaño máximo: 5 MB.</p>
+
+    <form id="formUpload" action="/upload" method="POST" enctype="multipart/form-data" class="border rounded p-4 bg-white">
+      <div class="mb-3">
+        <label for="inputFoto" class="form-label">Seleccione una imagen</label>
+        <input type="file" class="form-control" id="inputFoto" name="foto" accept="image/jpeg,image/png,image/gif" required>
+        <div class="form-text">La validación definitiva la realiza el servidor.</div>
+      </div>
+      <button id="btnSubir" class="btn btn-primary" type="submit">Subir</button>
+    </form>
+
+    <div id="feedback" class="alert mt-4" style="display:none;" role="alert"></div>
+
+    <div id="preview" class="mt-3" style="display:none;">
+      <p class="mb-2 fw-semibold">Vista previa de la imagen guardada:</p>
+      <img id="previewImg" class="img-fluid rounded border" alt="Imagen subida">
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('formUpload');
+    const input = document.getElementById('inputFoto');
+    const btn = document.getElementById('btnSubir');
+    const feedback = document.getElementById('feedback');
+    const preview = document.getElementById('preview');
+    const previewImg = document.getElementById('previewImg');
+
+    const mostrar = (ok, mensaje) => {
+      feedback.style.display = 'block';
+      feedback.className = 'alert mt-4 ' + (ok ? 'alert-success' : 'alert-danger');
+      feedback.textContent = mensaje;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      preview.style.display = 'none';
+
+      if (!input.files.length) {
+        return mostrar(false, 'Debe seleccionar una imagen.');
+      }
+
+      btn.disabled = true;
+      const textoOriginal = btn.textContent;
+      btn.textContent = 'Subiendo...';
+
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: new FormData(form) });
+        const json = await res.json();
+        mostrar(json.ok, `${json.mensaje || (json.ok ? 'OK' : 'Error')} (HTTP ${res.status})`);
+
+        if (json.ok && json.ruta) {
+          previewImg.src = json.ruta;
+          preview.style.display = 'block';
+          form.reset();
+        }
+      } catch (err) {
+        mostrar(false, 'Error de red: no se pudo contactar al servidor.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    });
+  </script>
+</body>
+</html>

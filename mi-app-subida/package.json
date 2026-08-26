@@ -1,0 +1,25 @@
+{
+  "name": "mi-app-subida",
+  "version": "1.0.0",
+  "description": "Subida de imágenes con Express + Multer (validación de MIME, extensión y tamaño) y formulario de prueba con Bootstrap.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "multer",
+    "upload",
+    "bootstrap"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
